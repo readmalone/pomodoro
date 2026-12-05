@@ -98,7 +98,10 @@
   </div>
 
 <script>
-const $ = id => document.getElementById(id);
+// 요소를 처음 한 번 찾아서 기억해 둠 (작은 창으로 옮겨진 뒤에도 계속 쓸 수 있게)
+const _els = {};
+const $ = id => _els[id] || (_els[id] = document.getElementById(id));
+document.querySelectorAll('[id]').forEach(el => { _els[el.id] = el; });
 const CX = 100, CY = 100, R = 72;
 
 // 눈금과 숫자 그리기 (0~55, 5분 간격)
